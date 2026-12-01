@@ -35,7 +35,7 @@ let get_unstrctrd : type a. a Mrmime.Field.t -> a -> Mrmime.Unstructured.t =
   | _ -> fun _ -> assert false
 
 let collect filename expects =
-  let ic = open_in filename in
+  let ic = open_in_bin filename in
   let finally () = close_in ic in
   Fun.protect ~finally @@ fun () ->
   let open Mrmime in
