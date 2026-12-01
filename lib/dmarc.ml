@@ -701,9 +701,8 @@ module Encoder = struct
   open Prettym
 
   let spf ?receiver ppf (info : Verify.info) =
-    let domain ppf domain_name =
-      eval ppf [ char $ '@'; !!string ] (Domain_name.to_string domain_name)
-    in
+    let domain ppf dn =
+      eval ppf [ !!string ] (Fmt.str "@%a" Domain_name.pp dn) in
     let smtp ppf ctx =
       match (Uspf.origin ctx, Uspf.domain ctx) with
       | Some `HELO, Some v ->
@@ -724,9 +723,8 @@ module Encoder = struct
       info.spf info.spf info.ctx
 
   let dkim ppf value =
-    let domain ppf domain_name =
-      eval ppf [ char $ '@'; !!string ] (Domain_name.to_string domain_name)
-    in
+    let domain ppf dn =
+      eval ppf [ !!string ] (Fmt.str "@%a" Domain_name.pp dn) in
     let domain ppf domain_name =
       eval ppf
         [ string $ "header.i"; cut; char $ '='; cut; !!domain ]
