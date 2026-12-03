@@ -1,3 +1,7 @@
+## v0.0.4 (2026-12-01)
+
+- Fix how we encode smtp.mailfrom and header.i metadata (@dinosaure, #23)
+
 ## v0.0.3 (2026-10-15)
 
 - Re-implement dmarc according to RFC 9989 (@dinosaure, #21)
